@@ -26,13 +26,12 @@ sudo apt-get install devscripts debhelper dh-kpatches findutils kernel-package l
 
 ### Step 2: Download required files
 
-From now and for the rest of this part, the working directory is `~/sources.`
+From now and for the rest of this part, the working directory is `cd /usr/src` if there are errors use 'sudo' infront
 
 Download and extract needed archives:
 
 ```html
-mkdir -p ~/sources
-cd ~/sources
+$ cd /usr/src
  
 # Download and extract Xenomai
 $ wget https://xenomai.org/downloads/xenomai/stable/xenomai-3.1.tar.bz2
@@ -70,7 +69,7 @@ xenomai-runtime: Runtime utilities
 Install the packages:
 
 ```
-$ cd ~/sources
+$ cd /usr/src
 
 # Install packages
 $ sudo dpkg -i libxenomai1_3.1_amd64.deb libxenomai-dev_3.1_amd64.deb xenomai-kernel-source_3.1_all.deb xenomai-runtime_3.1_amd64.deb
@@ -159,7 +158,7 @@ $ sudo update-grub
 ```
 ### Step 8: Install the Xenomai kernel
 ```
-$ cd ~/sources
+$ cd /usr/src
 $ sudo dpkg -i linux-image-4.19.89-xenomai-3.1_1.0_amd64.deb
 
 #You may now reboot your machine and select the Xenomai kernel.
