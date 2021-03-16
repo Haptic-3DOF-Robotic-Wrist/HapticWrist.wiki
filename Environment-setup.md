@@ -42,7 +42,9 @@ $ rm xenomai-3.1.tar.bz2
 
 # Download ipipe patch (must match the kernel version)
 $ wget https://xenomai.org/downloads/ipipe/v4.x/x86/ipipe-core-4.19.89-x86-9.patch
- 
+
+$ cd /home/<yourComputerName>
+
 # Download the kernel sources
 $ wget https://mirrors.edge.kernel.org/pub/linux/kernel/v4.x/linux-4.19.89.tar.xz
 $ tar -xf linux-4.19.89.tar.xz
@@ -52,14 +54,14 @@ $ rm linux-4.19.89.tar.xz
 ```
 ### Step 3: Build packages for Xenomai libraries
 
-`$ cd xenomai-3.1`
+`$ cd /usr/src' and '$ cd xenomai-3.1`
 
 ```
 # Create a new Debian changelog entry and build the packages
 $ DEBEMAIL="your@email.com" DEBFULLNAME="Your Name" debchange -v 3.1 Release 3.1
 $ debuild -uc -us
 ```
-This command built 4 packages in the ~/sources directory. These packages contain, respectively:
+This command built 4 packages in the ~/src directory. These packages contain, respectively:
 
 libxenomai1: Shared libraries
 libxenomai-dev: Headers and static libraries
@@ -79,7 +81,7 @@ Prepare the kernel sources by applying Xenomai patches using the bundled script:
 
 ```
 $ cd linux-4.19.89
-$ ../xenomai-3.1/scripts/prepare-kernel.sh --arch=x86_64 --ipipe=../ipipe-core-4.19.89-x86-9.patch
+$ /usr/src/xenomai-3.1/scripts/prepare-kernel.sh --arch=x86_64 --ipipe=/usr/src/ipipe-core-4.19.89-x86-9.patch
 ```
 
 
@@ -87,29 +89,52 @@ $ ../xenomai-3.1/scripts/prepare-kernel.sh --arch=x86_64 --ipipe=../ipipe-core-4
 Configure the kernel according to your needs using the ```make menuconfig```
 
 ```
+-> Real-time sub-system
+	 -> Drivers
+		-> RT-Socket-CAN, CAN raw socket interface - ENABLE
+		-> Phillips SJA1000 CAN controller - ENABLE
+ 		-> Standard ISA controllers - ENABLE for PC/104 only
+		-> PEAK PCI Card - ENABLE for external PC only
+	-> Size of the system heap (Kb) --> Set to 16384
+	--> Number of registry slots --> Set to 4096
+  	-> Shared interrupts - ENABLE
 
-Processor type and feature —> (enter)
-    Linux gust support(switch off) ---- [*] to [ ]
-    Processor family—>(enter)
-        core 2/new Xeon
-    Multi-core scheduler support ---- [*] to [ ]
 
-Power management and ACPI options —> (enter)
-    suspend to  RAM and standby ---- [*] to [ ]
-    Hibernation (aka ‘suspend to  disk’) ---- [*] to [ ]
-    CPU Frequency scaling —> (enter) 
-        CPU Frequency scaling ---- [*] to [ ]
+-> Processor type and features
+   	-> Intel Low Power Subsystem Support - DISABLE
+ 	-> Linux guest support - DISABLE
+ 	-> Processor family - Set to Core 2/newer Xeon
+	-> Multi-core scheduler support - DISABLE
 
-ACPI (Advanced Configuration and Power Interface) Support —> (enter)
-    Processor ---- [*] to [ ]
-    CPU Idle —> (enter)
-        CPU idle PM support ---- [*] to [ ]
-Memory management options------->
-    Transparent Hugepage Support ---- [*] to [ ]
-    Contiguous Memory Allocator ---- [*] to [ ]
-    Allow for memory compaction ---- [*] to [ ]
-    Page migration ---- [*] to [ ]
+-> Power management and ACPI options
+	-> ACPI (Advanced Configuration and Power Interface) Support
+		-> Processor - DISABLE
+      		-> PCI slot detection driver - DISABLE
+		-> Memory Hotplug - DISABLE
+		-> Boottime Graphics Resource Table support - DISABLE
+		-> Extended Error Log support - DISABLE
+	-> suspend to  RAM and standby - DISABLE
+	-> Hibernation (aka ‘suspend to  disk’) - DISABLE
+ 	-> CPU Frequency scaling
+		-> CPU Frequency scaling - DISABLE
+	-> CPU Idle
+		-> CPU idle PM support - DISABLE
+-> Bus options (PCI etc.)
+        -> Debug PCI Express ASPM - DISABLE
+      	-> Enable PCI resource re-allocation detection - DISABLE
+   -> Support for PCI Hotplug
+      -> ACPI PCI Hotplug driver - DISABLE
 
+-> Device Drivers
+   -> Input device support
+      -> Miscellaneous devices
+         -> PC Speaker support - DISABLE
+
+->Memory management options
+    ->Transparent Hugepage Support - DISABLE
+    ->Contiguous Memory Allocator - DISABLE
+    ->Allow for memory compaction - DISABLE
+    ->Page migration - DISABLE
 ```
 
 Some configuration errors may occur. I personally make sure to apply the following settings:
@@ -123,7 +148,7 @@ $ CONFIG_SYSTEM_TRUSTED_KEYS=""
 Now that the kernel has been patched and configured, we shall compile it and produce Debian packages out of it:
 ```
 # Don't use '-j' argument for concurrency
-$ CONCURRENCY_LEVEL=8 CLEAN_SOURCE=no fakeroot make-kpkg --initrd --append-to-version -xenomai-3.1 --revision 1.0 kernel_image kernel_headers
+$ Sudo CONCURRENCY_LEVEL=8 CLEAN_SOURCE=no fakeroot make-kpkg --initrd --append-to-version -xenomai-3.1 --revision 1.0 kernel_image kernel_headers
 ```
 This operation might take some time (up to 5 hours), so be patient!
 
