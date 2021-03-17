@@ -1,9 +1,9 @@
 # Welcome to Environment setup
 # Part A
-## Installing Linux Ubuntu 14.04
+## Installing Linux Ubuntu 14.04 or 16.04
 
 Installing Linux Ubuntu 16.04 with duel boot 
-  1. Download: Desktop image-> 64-bit PC (AMD64) desktop image:   [Linux Ubuntu 16.04](http://support.barrett.com/wiki/BuildingAKernel/Ubuntu14.04-Kernel3.14.17-Xenomai2.6.4)
+  1. Download: Desktop image-> 64-bit PC (AMD64) desktop image:   [Linux Ubuntu 14.04](http://support.barrett.com/wiki/BuildingAKernel/Ubuntu14.04-Kernel3.14.17-Xenomai2.6.4)
   2. Use Rufus to create a bootable USB: [Rufus](https://rufus.ie/)
   3. Install the image onto your computer 
 ```
