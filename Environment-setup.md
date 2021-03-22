@@ -106,7 +106,7 @@ sudo dpkg -i libconfig-barrett_1.4.5-1_amd64.deb
 
 ### Step 2: #Get the latest compatible version of libbarrett
 ```
-git clone https://git.barrett.com/software/libbarrett.git
+git clone https://github.com/BarrettTechnology/libbarrett
 cd libbarrett
 cmake .
 make
